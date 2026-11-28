@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1C3144">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/icon-192.png">
+  <title>Debate — Go With the Flow</title>
+  <link rel="stylesheet" href="css/page.css?v=32">
+  <link rel="stylesheet" href="css/buttons.css?v=31">
+  <link rel="stylesheet" href="css/home.css?v=32">
+  <link rel="stylesheet" href="css/sidebar.css?v=35">
+  <link rel="stylesheet" href="css/workspace.css?v=82">
+  <link rel="stylesheet" href="css/evidence.css?v=32">
+  <link rel="stylesheet" href="css/popups.css?v=39">
+  <link rel="stylesheet" href="css/phone.css?v=71">
+  <link rel="stylesheet" href="css/print.css?v=70">
+</head>
+<body class="page" data-page="workspace">
+  <a class="skip-link" href="#flow-scroll">Skip to content</a>
+
+  <div id="app" class="workspace">
+    <button type="button" class="dark-cover" data-action="close-nav"></button>
+
+    <div class="sidebar">
+      <a class="logo" href="index.html" data-action="home">
+        <span class="logo-dot">✿</span>
+        <span class="logo-text">Go With the Flow</span>
+      </a>
+      <button type="button" class="btn back-btn" data-action="home">Back to rounds</button>
+      <div id="flow-version-list" class="flow-version-list"></div>
+      <div id="case-links">
+        <button type="button" class="menu-link pro-link" id="link-pro" data-action="add-flow-pro" title="Add another flow sheet for separate contentions. To reply to existing points, use the next column directly."><span class="flow-plus">+</span> aff</button>
+        <button type="button" class="menu-link con-link" id="link-con" data-action="add-flow-con" title="Add another flow sheet for separate contentions. To reply to existing points, use the next column directly."><span class="flow-plus">+</span> neg</button>
+      </div>
+      <p class="gray-text hide" id="preflow-label"></p>
+      <div class="push-down"></div>
+      <div class="side-picture">
+        
+      </div>
+    </div>
+
+    <div class="work-box">
+      <div class="title-bar">
+        <button type="button" class="btn open-menu-btn" data-action="toggle-nav">☰</button>
+        <div class="title-box">
+          <div class="title-line">
+            <input class="title-input" data-field="title-input">
+            <span class="edit-mark" title="Click to edit title">✎</span>
+          </div>
+          <p class="title-note" id="title-note"></p>
+        </div>
+        <div class="title-side">
+          <div class="save-line">
+            <span class="save-dot"></span>
+            <span class="save-text" id="save-text">Saved in this browser</span>
+          </div>
+          <button type="button" class="btn help-btn" data-action="open-help" title="Help & guide">Help</button>
+          <button type="button" class="btn share-btn" data-action="share-round" title="Share round link">Share</button>
+          <button type="button" class="timer-btn" id="timer-btn" data-action="timer-toggle">Timer</button>
+          <button type="button" class="btn dots-btn" id="dots-btn" data-action="round-menu">···</button>
+          <button type="button" class="btn dots-btn hide" id="opening-menu-btn" data-action="opening-menu">···</button>
+        </div>
+      </div>
+
+      <div class="side-bar" id="side-bar">
+        <button type="button" class="side-btn pro-link" id="switch-pro" data-action="case-pro"><span class="flow-plus">+</span> aff</button>
+        <button type="button" class="side-btn con-link" id="switch-con" data-action="case-con"><span class="flow-plus">+</span> neg</button>
+      </div>
+
+      <div class="tool-bar">
+        <input type="text" class="flow-name-input" data-field="flow-name-input" placeholder="type name here" title="Flow sheet name">
+        <button type="button" class="btn tool-btn" data-action="undo">Undo</button>
+        <button type="button" class="btn tool-btn" data-action="redo">Redo</button>
+        <button type="button" class="btn tool-btn bold-btn" data-action="make-bold">Bold</button>
+        <button type="button" class="btn tool-btn mark-btn" data-action="make-highlight">Highlight</button>
+        <select class="tool-select size-select" data-field="font-size">
+          <option value="12">12 px</option>
+          <option value="14">14 px</option>
+          <option value="16">16 px</option>
+          <option value="18">18 px</option>
+        </select>
+      </div>
+
+      <div class="editor-line">
+        <div class="scroll-box" id="scroll-box">
+          <div class="flow-paper"></div>
+        </div>
+        <div class="proof-panel" id="proof-panel">
+          <div class="proof-top">
+            <h2 class="proof-title">Evidence</h2>
+            <button type="button" class="close-btn" data-action="close-btn">×</button>
+          </div>
+          <div class="proof-list"></div>
+          <div class="proof-tools">
+            <button type="button" class="btn tool-btn bold-btn" data-action="make-bold">Bold</button>
+            <button type="button" class="btn tool-btn mark-btn" data-action="make-highlight">Highlight</button>
+          </div>
+        </div>
+      </div>
+      <p class="tip">Enter: next point / Shift+Enter: reply in next column / Arrow keys: navigate between boxes</p>
+    </div>
+  </div>
+
+  <div id="round-menu" class="drop-menu hide">
+    <button type="button" data-action="share-round">Share round</button>
+    <button type="button" data-action="edit-details">Edit details</button>
+  </div>
+  <div id="opening-menu" class="drop-menu hide">
+    <button type="button" data-action="edit-details">Edit details</button>
+    <button type="button" data-action="show-openings">Back to preflows</button>
+    <button type="button" data-action="home">Back to rounds</button>
+  </div>
+  <div id="note-menu" class="drop-menu hide"></div>
+
+  <div id="timer-popover" class="timer-card hide">
+    <div class="timer-card-header" id="timer-drag-handle">
+      <span class="timer-card-title">Timer</span>
+      <button type="button" class="close-btn" data-action="close-timer" aria-label="Close">✕</button>
+    </div>
+    <div class="timer-clock-line">
+      <span id="popover-clock">5:00</span>
+    </div>
+    <div class="timer-input-line">
+      <div class="timer-input-box">
+        <input id="timer-minutes" type="number" min="0" value="4">
+        <span>m</span>
+      </div>
+      <span class="timer-sep">:</span>
+      <div class="timer-input-box">
+        <input id="timer-seconds" type="number" min="0" max="59" value="0">
+        <span>s</span>
+      </div>
+    </div>
+    <div class="button-row timer-btn-row">
+      <button type="button" class="btn main" id="timer-start-btn" data-action="timer-start">Start</button>
+      <button type="button" class="btn" data-action="timer-reset">Reset</button>
+    </div>
+  </div>
+
+  <div id="help-box" class="popup-cover hide">
+    <div class="popup help-popup">
+      <div class="help-header-row">
+        <div class="help-header-left">
+          <div class="help-icon-circle">
+            <svg class="help-svg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 class="help-title">How to use Go With the Flow</h2>
+            <p class="help-subtitle">Debate flowing guide, speeches & keyboard shortcuts</p>
+          </div>
+        </div>
+        <button type="button" class="close-btn help-close-btn" data-action="close-dialog" aria-label="Close">✕</button>
+      </div>
+
+      <div class="popup-body help-body">
+        <!-- Section 1: Overview & Getting Started -->
+        <div class="help-card">
+          <div class="help-card-tag">
+            <svg class="tag-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+            Getting Started
+          </div>
+          <p class="help-card-text">
+            <strong>Flowing</strong> is how debaters track arguments across speeches. It shows which points were answered and which were dropped.
+          </p>
+          <div class="help-bullets-list">
+            <div class="help-bullet-item">
+              <span class="bullet-dot"></span>
+              <div><strong>Start a round:</strong> Click <span class="help-chip">New round</span>, type your debate topic or debater names, and begin flowing.</div>
+            </div>
+            <div class="help-bullet-item">
+              <span class="bullet-dot"></span>
+              <div><strong>100% Offline:</strong> Everything auto-saves in your browser instantly. No account, sign-in, or internet connection needed.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Speech Structure & Pipeline -->
+        <div class="help-card">
+          <div class="help-card-tag">
+            <svg class="tag-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            Speeches & Flow Columns
+          </div>
+          <p class="help-card-text">Speeches advance horizontally from left to right in alternating constructive and rebuttal rounds:</p>
+          
+          <div class="help-speeches-track">
+            <span class="speech-pill aff" title="1st Affirmative Constructive">1AC</span>
+            <span class="speech-arrow">→</span>
+            <span class="speech-pill neg" title="1st Negative Constructive">1NC</span>
+            <span class="speech-arrow">→</span>
+            <span class="speech-pill aff" title="2nd Affirmative Constructive">2AC</span>
+            <span class="speech-arrow">→</span>
+            <span class="speech-pill neg" title="2nd Negative Constructive / 1st Negative Rebuttal">2NC/1NR</span>
+            <span class="speech-arrow">→</span>
+            <span class="speech-pill aff" title="1st Affirmative Rebuttal">1AR</span>
+            <span class="speech-arrow">→</span>
+            <span class="speech-pill neg" title="2nd Negative Rebuttal">2NR</span>
+            <span class="speech-arrow">→</span>
+            <span class="speech-pill aff" title="2nd Affirmative Rebuttal">2AR</span>
+          </div>
+
+          <div class="help-legend-row">
+            <span class="legend-badge aff">Affirmative (Purple)</span>
+            <span class="legend-desc">Starts round in 1AC, defends contentions</span>
+          </div>
+          <div class="help-legend-row">
+            <span class="legend-badge neg">Negative (Pink)</span>
+            <span class="legend-desc">Counters in 1NC, runs off-case arguments</span>
+          </div>
+        </div>
+
+        <!-- Section 3: Keyboard Shortcuts -->
+        <div class="help-card">
+          <div class="help-card-tag">
+            <svg class="tag-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><line x1="6" y1="8" x2="6.01" y2="8"></line><line x1="10" y1="8" x2="10.01" y2="8"></line><line x1="14" y1="8" x2="14.01" y2="8"></line><line x1="18" y1="8" x2="18.01" y2="8"></line><line x1="8" y1="12" x2="8.01" y2="12"></line><line x1="12" y1="12" x2="12.01" y2="12"></line><line x1="16" y1="12" x2="16.01" y2="12"></line><line x1="7" y1="16" x2="17" y2="16"></line></svg>
+            Speed Flowing & Keyboard Shortcuts
+          </div>
+          <p class="help-card-text">Flow fast during rapid speeches without touching the mouse:</p>
+          <div class="help-shortcuts-grid">
+            <div class="shortcut-item">
+              <span class="shortcut-desc">New point underneath</span>
+              <kbd class="help-kbd">Enter</kbd>
+            </div>
+            <div class="shortcut-item">
+              <span class="shortcut-desc">Reply in next speech column</span>
+              <span class="kbd-pair"><kbd class="help-kbd">→</kbd> <small>or</small> <kbd class="help-kbd">Shift+Enter</kbd></span>
+            </div>
+            <div class="shortcut-item">
+              <span class="shortcut-desc">Move between argument cards</span>
+              <span class="kbd-pair"><kbd class="help-kbd">↑</kbd> <kbd class="help-kbd">↓</kbd> <kbd class="help-kbd">←</kbd> <kbd class="help-kbd">→</kbd></span>
+            </div>
+            <div class="shortcut-item">
+              <span class="shortcut-desc">Unfocus or close modal</span>
+              <kbd class="help-kbd">Esc</kbd>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 4: Features & Tools -->
+        <div class="help-card">
+          <div class="help-card-tag">
+            <svg class="tag-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            Features & Useful Tools
+          </div>
+          <div class="help-tools-grid">
+            <div class="tool-item">
+              <strong>
+                <svg class="inline-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                Multiple Flow Sheets:
+              </strong>
+              <p>Click <span class="help-chip-sm">+ aff</span> or <span class="help-chip-sm">+ neg</span> in the left sidebar to add extra flow sheets for advantages or off-case positions.</p>
+            </div>
+            <div class="tool-item">
+              <strong>
+                <svg class="inline-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Floating Debate Timer:
+              </strong>
+              <p>Click <span class="help-chip-sm">Timer</span> in the top bar. Drag it anywhere across the screen—it stays visible and running while you flow.</p>
+            </div>
+            <div class="tool-item">
+              <strong>
+                <svg class="inline-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                Evidence Citations:
+              </strong>
+              <p>Click <span class="help-chip-sm">ev</span> on any card to attach evidence excerpts, author credentials, and citations directly to your argument.</p>
+            </div>
+            <div class="tool-item">
+              <strong>
+                <svg class="inline-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Backup & Export:
+              </strong>
+              <p>Click <span class="help-chip-sm">···</span> in the top right to download a JSON backup file or generate a clean printable PDF flow sheet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="popup-buttons help-footer">
+        <span class="help-footer-hint">Tip: Click outside or press <strong>Esc</strong> to close</span>
+        <button type="button" class="btn main" data-action="close-dialog">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="share-box" class="popup-cover hide">
+    <div class="popup share-popup">
+      <div class="help-header-row">
+        <div class="help-header-left">
+          <div class="help-icon-circle">
+            <svg class="help-svg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+          </div>
+          <div>
+            <h2 class="help-title">Share debate round</h2>
+            <p class="help-subtitle" id="share-round-title">Anyone with this link can view and edit this round</p>
+          </div>
+        </div>
+        <button type="button" class="close-btn help-close-btn" data-action="close-dialog" aria-label="Close">✕</button>
+      </div>
+
+      <div class="popup-body">
+        <label class="form-line">
+          <span>Shareable link</span>
+          <div class="share-input-row">
+            <input type="text" id="share-url-input" readonly spellcheck="false" class="share-url-field">
+            <button type="button" class="btn main" id="copy-share-btn" data-action="copy-share-url">Copy</button>
+          </div>
+        </label>
+        <p class="share-copy-status hide" id="share-copy-status">Link copied to clipboard!</p>
+        <div class="share-actions-row">
+          <button type="button" class="btn whatsapp-btn" data-action="open-whatsapp-share">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.15 8.15 0 0 1-1.25-4.38c0-4.5 3.66-8.16 8.16-8.16 2.18 0 4.23.85 5.77 2.39a8.1 8.1 0 0 1 2.39 5.77c0 4.5-3.66 8.16-8.16 8.16zm4.47-6.11c-.25-.12-1.47-.72-1.7-.8-.23-.08-.39-.12-.56.12-.17.25-.64.8-.79.97-.14.17-.29.2-.54.07-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.17 1.73 2.64 4.19 3.7.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.12-.23-.19-.48-.31z"/>
+            </svg>
+            Share via WhatsApp
+          </button>
+        </div>
+      </div>
+      <div class="popup-buttons">
+        <button type="button" class="btn" data-action="close-dialog">Done</button>
+      </div>
+    </div>
+  </div>
+
+    <div id="edit-box" class="popup-cover hide">
+    <div class="popup">
+      <h2>Edit details</h2>
+      <div class="popup-body">
+        <label class="form-line"><span>Topic</span><input id="edit-topic"></label>
+        <label class="form-line"><span>Tournament</span><input id="edit-tournament"></label>
+        <label class="form-line"><span>Round Number</span><input id="edit-round-label"></label>
+        <label class="form-line"><span>Opponent</span><input id="edit-opponent"></label>
+        <label class="form-line"><span>Your side</span>
+          <select id="edit-side">
+            <option value="pro">Aff</option>
+            <option value="con">Neg</option>
+            <option value="observer">Observer</option>
+          </select>
+        </label>
+        <p class="gray-text" id="edit-lock-note"></p>
+        <label class="form-line" id="edit-first-wrap"><span>First speaking side</span>
+          <select id="edit-first">
+            <option value="pro">Aff</option>
+            <option value="con">Neg</option>
+          </select>
+        </label>
+      </div>
+      <div class="popup-buttons">
+        <button type="button" class="btn" data-action="close-dialog">Cancel</button>
+        <button type="button" class="btn main" data-action="save-details">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="print-box" class="popup-cover hide">
+    <div class="popup">
+      <h2>Print / Save PDF</h2>
+      <div class="popup-body">
+        <label class="form-line"><span><input type="checkbox" id="print-evidence" checked> Include research proof and evidence citations</span></label>
+        <p class="gray-text">Generates a complete debate brief with Aff Case, Neg Case, all speech columns, evidence citations, and Crossfire notes formatted cleanly for PDF.</p>
+      </div>
+      <div class="popup-buttons">
+        <button type="button" class="btn" data-action="close-dialog">Cancel</button>
+        <button type="button" class="btn" data-action="print-browser">Print (Browser)</button>
+        <button type="button" class="btn main" id="btn-download-pdf" data-action="do-print">Download PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirm-box" class="popup-cover hide">
+    <div class="popup">
+      <h2 id="confirm-title"></h2>
+      <div class="popup-body"><p id="confirm-text"></p></div>
+      <div class="popup-buttons">
+        <button type="button" class="btn" data-action="close-dialog">Cancel</button>
+        <button type="button" class="btn main" id="confirm-ok">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="full-print-report">
+    <div class="print-top">
+      <h1 class="print-name" id="print-title"></h1>
+      <p class="print-topic-line" id="print-topic"></p>
+      <p class="print-info" id="print-meta"></p>
+    </div>
+    <div id="print-body"></div>
+  </div>
+
+  <div class="hide" id="jump-sample">
+    <button type="button" class="jump-link" data-action="jump-link">
+      <span class="color-dot"></span>
+      <span class="link-name"></span>
+    </button>
+  </div>
+  <div class="hide" id="head-row"><div class="speech-top"></div></div>
+  <div class="hide" id="speech-chip">
+    <div class="speech-title">
+      <div class="speech-name"></div>
+    </div>
+  </div>
+  <div class="hide" id="cont-block">
+    <div class="group">
+      <div class="group-top">
+        <button type="button" class="btn group-arrow" data-action="fold-group"></button>
+        <span class="group-dot"></span>
+        <input class="group-name" data-field="group-name">
+        <span class="group-dots">···</span>
+        <div class="group-buttons">
+          <button type="button" class="btn group-btn" data-action="group-up" title="Move up">↑</button>
+          <button type="button" class="btn group-btn" data-action="group-down" title="Move down">↓</button>
+          <button type="button" class="btn group-btn red" data-action="delete-group" title="Delete contention">✕</button>
+        </div>
+      </div>
+      <div class="group-row"></div>
+    </div>
+  </div>
+  <div class="hide" id="col-sample">
+    <div class="speech-column">
+      <div class="column-area"></div>
+      <button type="button" class="col-add-btn hide" data-action="add-main-point" title="Add point">+</button>
+    </div>
+  </div>
+  <div class="hide" id="card-sample">
+    <div class="point" tabindex="-1">
+      <span class="point-tag"></span>
+      <div class="point-input" contenteditable="true" role="textbox" data-placeholder="type here"></div>
+      <div class="point-bottom">
+        <button type="button" class="clip-btn" data-action="add-evidence">
+          ev
+          <span class="clip-number">1</span>
+        </button>
+        <button type="button" class="point-menu" data-action="note-menu">···</button>
+      </div>
+    </div>
+  </div>
+  <div class="hide" id="ans-slot">
+    <button type="button" class="reply-slot-btn" data-action="add-reply" aria-label="Add response">+ reply here</button>
+  </div>
+  <div class="hide" id="ev-card">
+    <div class="proof-card">
+      <div class="proof-text" contenteditable="true" data-placeholder="paste evidence"></div>
+    </div>
+  </div>
+  <div class="hide" id="menu-btn-sample"><button type="button"></button></div>
+  <div class="hide" id="opt-sample"><option></option></div>
+  <div class="hide" id="ev-empty"><p class="gray-text">Select a note to view evidence</p></div>
+  <div class="hide" id="print-case-sample">
+    <div class="print-case"><h2 class="print-case-name"></h2></div>
+  </div>
+  <div class="hide" id="print-cont">
+    <div class="print-group">
+      <h3 class="print-group-name"></h3>
+      <table class="print-table"><thead><tr></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+  <div class="hide" id="print-th"><th class="print-head"></th></div>
+  <div class="hide" id="print-tr"><tr class="print-row"></tr></div>
+  <div class="hide" id="print-td"><td class="print-cell"></td></div>
+  <div class="hide" id="print-card">
+    <div class="print-card">
+      <span class="print-tag"></span>
+      <div class="print-words"></div>
+      <div class="print-proof"></div>
+    </div>
+  </div>
+  <div class="hide" id="print-cx">
+    <div class="print-notes"><h2 class="print-case-name">CROSSFIRE &amp; REFLECTION NOTES</h2></div>
+  </div>
+  <div class="hide" id="print-cx-card">
+    <div class="print-note">
+      <h3 class="print-note-name"></h3>
+      <div class="print-note-words"></div>
+    </div>
+  </div>
+
+  <script src="js/html2pdf.bundle.min.js"></script>
+  <script src="js/common.js?v=84"></script>
+  <script src="js/workspace.js?v=82"></script>
+</body>
+</html>
